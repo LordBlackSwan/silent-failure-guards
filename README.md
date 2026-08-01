@@ -120,9 +120,14 @@ pip install pytest
 python -m pytest tests/ -v
 ```
 
-**75 tests, no API key, no network, under a second.** Each failure mode appears twice:
-a `_silent` test showing it pass undetected, and a `_caught` test showing the guard stop
-it. Reading the pairs is the fastest way to understand what these actually prevent.
+**75 tests, no API key, no network, under a second.** The 15 modes in Parts 1 to 3 appear
+twice: a `_silent` test showing the failure pass undetected, and a `_caught` test showing
+the guard stop it. Reading the pairs is the fastest way to understand what these actually
+prevent.
+
+The 4 observability modes in Part 4 have tests as well, but those demonstrate the
+technique rather than call a guard, because there is no guard to call. You cannot library
+your way out of nobody reading the alerts.
 
 ## Requirements
 
